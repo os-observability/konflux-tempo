@@ -240,8 +240,8 @@ spec:
               cd /tmp/tempo-tests
               git checkout $TEMPO_TESTS_BRANCH
 
-              #Enable user workload monitoring.
-              oc apply -f tests/e2e-openshift/monitoring/01-workload-monitoring.yaml
+              # Enable user workload monitoring.
+              oc apply -f tests/e2e-openshift/_common/user-workload-monitoring.yaml
 
               # Unset environment variable which conflicts with Chainsaw
               unset NAMESPACE
