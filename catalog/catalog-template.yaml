@@ -101,6 +101,9 @@ entries:
   - name: tempo-operator.v0.22.0-5
     replaces: tempo-operator.v0.22.0-4
     skipRange: '>=0.6.0 <0.22.0-5'
+  - name: tempo-operator.v0.22.0-6
+    replaces: tempo-operator.v0.22.0-5
+    skipRange: '>=0.6.0 <0.22.0-6'
   name: stable
   package: tempo-product
   schema: olm.channel
@@ -168,6 +171,8 @@ entries:
   schema: olm.bundle
 - image: registry.redhat.io/rhosdt/tempo-operator-bundle@sha256:a33974d5850474d2f7fbb84389a99f04679cf8fcfcea7a03d455aa9026448e13
   schema: olm.bundle
-- image: quay.io/redhat-user-workloads/rhosdt-tenant/tempo/tempo-bundle@sha256:7025be09dbb8c0a34558337466d7a570125b32af71b1d1f9f711e910291a21f5
+- image: registry.redhat.io/rhosdt/tempo-operator-bundle@sha256:7025be09dbb8c0a34558337466d7a570125b32af71b1d1f9f711e910291a21f5
+  schema: olm.bundle
+- image: quay.io/redhat-user-workloads/rhosdt-tenant/tempo/tempo-bundle@sha256:d4dcee44930f9bebbe14f585e884d6a67ee46ba4fffa5dff5310835b59577933
   schema: olm.bundle
 schema: olm.template.basic
