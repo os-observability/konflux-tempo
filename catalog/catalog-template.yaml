@@ -1,4 +1,8 @@
 ---
+# Rebuild trigger. The 2026-12-07 build of tempo-fbc-v4-23 failed validate-fbc
+# with "Could not fetch related images", and conforma then blocked the release
+# on test.no_failed_tests. The catalog content is unchanged; this comment only
+# makes catalog/*** change so the FBC build pipelines run again.
 entries:
 - defaultChannel: stable
   icon:
