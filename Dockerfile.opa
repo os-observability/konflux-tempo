@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/ubi:latest@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b AS builder
+FROM registry.redhat.io/ubi9/ubi:latest@sha256:b53a088876cc7b894a4facb45f9e9833bd13f33c017208932ad24d263314c7b9 AS builder
 WORKDIR /opt/app-root/src
 USER root
 
@@ -14,8 +14,8 @@ WORKDIR /opt/app-root/src/opa-openshift
 
 RUN CGO_ENABLED=0 GOFIPS140=certified go build -mod=mod -tags no_openssl -o opa-openshift -trimpath -ldflags "-s -w"
 
-FROM registry.redhat.io/ubi9/ubi-micro:latest@sha256:dbd325b96bcd432dd42816d31412bdf1dc0fb973b79ed310344bc23c76c068db AS ubi-micro-base
-FROM registry.redhat.io/ubi9/ubi:latest@sha256:d23de56b875028e6e557a45a635792feecae22f74fe7794dba41198cae0cc16b AS image-builder
+FROM registry.redhat.io/ubi9/ubi-micro:latest@sha256:9a20f9b755ac6d976f5259bc482b244d61afc340fd3b435f4465d5b4c7ba6d50 AS ubi-micro-base
+FROM registry.redhat.io/ubi9/ubi:latest@sha256:b53a088876cc7b894a4facb45f9e9833bd13f33c017208932ad24d263314c7b9 AS image-builder
 COPY --from=ubi-micro-base / /mnt/rootfs
 
 RUN rpm --root /mnt/rootfs --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release && \
