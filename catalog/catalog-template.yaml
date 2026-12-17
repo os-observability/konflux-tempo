@@ -1,8 +1,4 @@
 ---
-# Rebuild trigger. The 2026-12-07 build of tempo-fbc-v4-23 failed validate-fbc
-# with "Could not fetch related images", and conforma then blocked the release
-# on test.no_failed_tests. The catalog content is unchanged; this comment only
-# makes catalog/*** change so the FBC build pipelines run again.
 entries:
 - defaultChannel: stable
   icon:
@@ -108,6 +104,9 @@ entries:
   - name: tempo-operator.v0.22.0-6
     replaces: tempo-operator.v0.22.0-5
     skipRange: '>=0.6.0 <0.22.0-6'
+  - name: tempo-operator.v0.22.0-7
+    replaces: tempo-operator.v0.22.0-6
+    skipRange: '>=0.6.0 <0.22.0-7'
   name: stable
   package: tempo-product
   schema: olm.channel
@@ -178,5 +177,7 @@ entries:
 - image: registry.redhat.io/rhosdt/tempo-operator-bundle@sha256:7025be09dbb8c0a34558337466d7a570125b32af71b1d1f9f711e910291a21f5
   schema: olm.bundle
 - image: registry.redhat.io/rhosdt/tempo-operator-bundle@sha256:d4dcee44930f9bebbe14f585e884d6a67ee46ba4fffa5dff5310835b59577933
+  schema: olm.bundle
+- image: quay.io/redhat-user-workloads/rhosdt-tenant/tempo/tempo-bundle@sha256:b59e5f070ec36b75ca4cd1db854c3f88ae21a8e81845156455e3faff1df68a28
   schema: olm.bundle
 schema: olm.template.basic
