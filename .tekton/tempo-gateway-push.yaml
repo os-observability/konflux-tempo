@@ -7,7 +7,7 @@ metadata:
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/max-keep-runs: "3"
     build.appstudio.openshift.io/build-nudge-files: "bundle-patch/bundle.env"
-    pipelinesascode.tekton.dev/on-cel-expression: event == "push" && target_branch == "main" &&
+    pipelinesascode.tekton.dev/on-cel-expression: event == "push" && target_branch == "kafka" &&
       (".tekton/multi-arch-build-pipeline.yaml".pathChanged() ||
       ".tekton/tempo-gateway-pull-request.yaml".pathChanged() ||
       ".tekton/tempo-gateway-push.yaml".pathChanged() ||
@@ -16,10 +16,10 @@ metadata:
       "api".pathChanged())
   creationTimestamp: null
   labels:
-    appstudio.openshift.io/application: tempo-main
-    appstudio.openshift.io/component: tempo-gateway-main
+    appstudio.openshift.io/application: tempo-kafka
+    appstudio.openshift.io/component: tempo-gateway-kafka
     pipelines.appstudio.openshift.io/type: build
-  name: tempo-gateway-main-on-push
+  name: tempo-gateway-kafka-on-push
   namespace: rhosdt-tenant
 spec:
   params:
@@ -52,7 +52,7 @@ spec:
   pipelineRef:
     name: build-pipeline
   taskRunTemplate:
-    serviceAccountName: build-pipeline-tempo-gateway-main
+    serviceAccountName: build-pipeline-tempo-gateway-kafka
   workspaces:
     - name: git-auth
       secret:
