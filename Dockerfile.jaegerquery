@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/nodejs-22:latest@sha256:b50cd57b881e4be9b4015eaf19365fe1b970a06a97bda3ac238d0be978c04355 AS builder-ui
+FROM registry.redhat.io/ubi9/nodejs-22:latest@sha256:91a981b3e06080cd8affe1d1d976e2748b61a221c47849955fbb5723824d7c3c AS builder-ui
 WORKDIR /opt/app-root/src
 USER root
 
