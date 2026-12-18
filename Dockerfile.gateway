@@ -2,7 +2,7 @@ FROM registry.redhat.io/ubi9/ubi:latest@sha256:35c93b76060e80aa3c44d2581b35e8d8b
 WORKDIR /opt/app-root/src
 USER root
 
-RUN dnf install --nodocs -y golang && \
+RUN dnf install --nodocs --setopt install_weak_deps=false -y golang && \
     dnf clean all && \
     rm -rf /var/cache/yum
 

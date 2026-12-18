@@ -746,27 +746,6 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 1814508
-    checksum: sha256:445612591512193e249926fb708ec3bf2722a7336cb7c72ee965377fdb9c422d
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 311948
-    checksum: sha256:d6a01b71f6a6f083ccdfb1f9a113f3be497906f903d92feda68f25c368a72aca
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.aarch64.rpm
-    repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 30197
-    checksum: sha256:5d311730027eb99f0d7bb1dd3b3f85ec5edccd74d636a95ec382170bbf6ab6c3
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gmp-6.2.0-13.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 275679
@@ -2766,27 +2745,6 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 2920981
-    checksum: sha256:cfb954e4b05aaf602a7286eb39bd777de034450489d55030467732b54294c602
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 338866
-    checksum: sha256:6dd5e769db4064bd6a9da9fc0ed69bda633902a61541d8b46c201c8974de6b73
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.ppc64le.rpm
-    repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 30217
-    checksum: sha256:a7bdd4ddfed3be2d45714170cae3a97eec1c3a64a00a1042198fd97fe33688f0
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gmp-6.2.0-13.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 312805
@@ -4806,27 +4764,6 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 1791087
-    checksum: sha256:6a9a94d4b719060bb01b2e61b0ec357369480e803423050716e30e807d31f65d
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 325917
-    checksum: sha256:a2354dc6e6cc804544fee9576e62dbdb151f39cf6b328dcfe7fb433865683ee4
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.s390x.rpm
-    repoid: ubi-9-for-s390x-baseos-rpms
-    size: 30201
-    checksum: sha256:3b3f893e6453dc67b51e2ff8db7b2c7840f981400b45941198bce5d6d83e7bc8
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gmp-6.2.0-13.el9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 296399
@@ -6819,27 +6756,6 @@ arches:
     name: gdbm-libs
     evr: 1:1.23-1.el9
     sourcerpm: gdbm-1.23-1.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 2084733
-    checksum: sha256:7a1fdc14257771728a76d39068126edf61b6a90629a773ec9c70797f78bc49fe
-    name: glibc
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 321266
-    checksum: sha256:f1c3fedce009101d9dd0d6bb089f97ed265033f442ce9df4abc91b14fe265f2a
-    name: glibc-common
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.3.x86_64.rpm
-    repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 30237
-    checksum: sha256:d5868dab8faf878b6596e7354510c220f9f6cb79b79ff795834d3ce0e1cbfc64
-    name: glibc-minimal-langpack
-    evr: 2.34-290.el9_9.3
-    sourcerpm: glibc-2.34-290.el9_9.3.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gmp-6.2.0-13.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 326840
