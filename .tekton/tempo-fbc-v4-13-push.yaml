@@ -35,7 +35,7 @@ spec:
     value: .
   - name: build-platforms
     value:
-      - localhost
+      - linux/x86_64
   pipelineRef:
     name: fbc-build-pipeline
   taskRunTemplate:
