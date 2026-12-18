@@ -132,7 +132,7 @@ with open('./patch_csv.yaml') as pf:
             upstream_container['env'] = env
 
         # feature gates
-        for env_var in upstream_container['env']:
+        for env_var in upstream_container.get('env', []):
             if env_var['name'] == 'FEATURE_GATES':
                 for gate in container.get('extra_feature_gates', []):
                     env_var['value'] += ',' + gate
