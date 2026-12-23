@@ -43,16 +43,16 @@ spec:
       default: "1.68.0"
     - name: operator_version
       description: Version of the operator
-      default: "0.24.0"
+      default: "0.25.0"
     - name: operator_tempo_version
       description: Version of Tempo in the operator
-      default: "2.10.10"
+      default: "2.10.11"
     - name: operator_tempo_query_version
       description: Version of Tempo query in the operator
-      default: "2.10.10"
+      default: "2.10.11"
     - name: operand_tempo_version
       description: Version of the Tempo operand
-      default: "2.10.10"
+      default: "2.10.11"
     - name: tempo_tests_branch
       description: "The repository branch from which to run the tests"
       default: "rhosdt-3.12"
