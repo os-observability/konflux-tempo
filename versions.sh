@@ -28,20 +28,24 @@ OPERATOR_TEMPO_VERSION=$(grep -oP '^TEMPO_VERSION \?= \K.*' tempo-operator/Makef
 TEMPO_VERSION=$(cd tempo && git describe --tags --abbrev=0 | sed 's/^v//')
 JAEGER_VERSION=$(cd jaeger && git describe --tags --abbrev=0 | sed 's/^v//')
 
-echo "Fetching version of latest released bundle..."
-RELEASED_BUNDLE_VERSION=$(kubectl get packagemanifests.packages.operators.coreos.com tempo-product -o jsonpath='{.status.channels[0].currentCSV}' | sed 's/^.*\.v//')
-RELEASED_VERSION=${RELEASED_BUNDLE_VERSION%%-*}
-RELEASED_BUILDNUMBER=${RELEASED_BUNDLE_VERSION##*-}
-if [[ "${OPERATOR_VERSION}" = "${RELEASED_VERSION}" ]]; then
-  BUNDLE_BUILDNUMBER=$((RELEASED_BUILDNUMBER+1))
+echo "Fetching versions of released bundles..."
+# bundle version format: <rhosdt version>.<z-stream>, e.g. 3.12.1
+# multiple streams can be released in parallel (e.g. 3.11.4 and 3.12.5), so look for the latest bundle of this stream
+RELEASED_CSVS=$(kubectl get packagemanifests.packages.operators.coreos.com tempo-product -o jsonpath='{.status.channels[*].entries[*].name}')
+RELEASED_ZSTREAM=$(tr ' ' '\n' <<< "${RELEASED_CSVS}" | sed -n "s/^tempo-operator\.v${RHOSDT_VERSION//./\\.}\.\([0-9]\+\)$/\1/p" | sort -n | tail -1)
+if [[ -n "${RELEASED_ZSTREAM}" ]]; then
+  RELEASED_BUNDLE_VERSION=${RHOSDT_VERSION}.${RELEASED_ZSTREAM}
+  BUNDLE_ZSTREAM=$((RELEASED_ZSTREAM+1))
 else
-  BUNDLE_BUILDNUMBER=1
+  # first bundle of a new stream replaces the current channel head
+  RELEASED_BUNDLE_VERSION=$(kubectl get packagemanifests.packages.operators.coreos.com tempo-product -o jsonpath='{.status.channels[0].currentCSV}' | sed 's/^.*\.v//')
+  BUNDLE_ZSTREAM=1
 fi
-BUNDLE_VERSION=${OPERATOR_VERSION}-${BUNDLE_BUILDNUMBER}
+BUNDLE_VERSION=${RHOSDT_VERSION}.${BUNDLE_ZSTREAM}
 
 echo "Updating version numbers in Dockerfiles and bundle..."
 echo
-echo "Operator: ${OPERATOR_VERSION}"
+echo "Operator upstream: ${OPERATOR_VERSION}"
 echo "Operator Tempo: ${OPERATOR_TEMPO_VERSION}"
 echo "Tempo: ${TEMPO_VERSION}"
 echo "Jaeger: ${JAEGER_VERSION}"
@@ -49,7 +53,7 @@ echo "Bundle: ${BUNDLE_VERSION} (previous: ${RELEASED_BUNDLE_VERSION})"
 echo "Min OpenShift version: ${MIN_OPENSHIFT_VERSION}"
 
 # version information in binaries
-sed -Ei "s/exportOrFail OPERATOR_VERSION=[^ ]*/exportOrFail OPERATOR_VERSION=\"${OPERATOR_VERSION}\"/g" Dockerfile.operator
+sed -Ei "s/exportOrFail OPERATOR_VERSION=[^ ]*/exportOrFail OPERATOR_VERSION=\"${BUNDLE_VERSION}\"/g" Dockerfile.operator
 sed -Ei "s/exportOrFail VERSION=[^ ]*/exportOrFail VERSION=\"${TEMPO_VERSION}\"/g" Dockerfile.tempo Dockerfile.tempoquery
 sed -Ei "s/exportOrFail GIT_LATEST_TAG=[^ ]*/exportOrFail GIT_LATEST_TAG=\"${JAEGER_VERSION}\"/g" Dockerfile.jaegerquery
 
@@ -84,7 +88,7 @@ done
 # integration test pipelines: e2e tests
 for f in .tekton/integration-tests/pipelines/tempo-operator-e2e-test-pipeline-*.yaml; do
   yq -i e "(.spec.params[] | select(.name == \"operand_jaeger_query_version\")).default = \"${JAEGER_VERSION}\"" "$f"
-  yq -i e "(.spec.params[] | select(.name == \"operator_version\")).default = \"${OPERATOR_VERSION}\"" "$f"
+  yq -i e "(.spec.params[] | select(.name == \"operator_version\")).default = \"${BUNDLE_VERSION}\"" "$f"
   yq -i e "(.spec.params[] | select(.name == \"operator_tempo_version\")).default = \"${OPERATOR_TEMPO_VERSION}\"" "$f"
   yq -i e "(.spec.params[] | select(.name == \"operator_tempo_query_version\")).default = \"${OPERATOR_TEMPO_VERSION}\"" "$f"
   yq -i e "(.spec.params[] | select(.name == \"operand_tempo_version\")).default = \"${TEMPO_VERSION}\"" "$f"
@@ -95,7 +99,7 @@ done
 # integration test pipelines: upgrade tests
 for f in .tekton/integration-tests/pipelines/tempo-operator-upgrade-test-fbc-pipeline-*.yaml; do
   yq -i e "(.spec.params[] | select(.name == \"operator_csv_version\")).default = \"tempo-operator.v${BUNDLE_VERSION}\"" "$f"
-  yq -i e "(.spec.params[] | select(.name == \"operator_version\")).default = \"${OPERATOR_VERSION}\"" "$f"
+  yq -i e "(.spec.params[] | select(.name == \"operator_version\")).default = \"${BUNDLE_VERSION}\"" "$f"
   yq -i e "(.spec.params[] | select(.name == \"operator_tempo_version\")).default = \"${OPERATOR_TEMPO_VERSION}\"" "$f"
   yq -i e "(.spec.params[] | select(.name == \"tempo_tests_branch\")).default = \"rhosdt-${RHOSDT_VERSION}\"" "$f"
 done
