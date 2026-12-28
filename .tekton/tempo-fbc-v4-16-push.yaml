@@ -20,6 +20,16 @@ metadata:
   name: tempo-fbc-v4-16-main-on-push
   namespace: rhosdt-tenant
 spec:
+  # workaround for OOM, see https://redhat.atlassian.net/browse/SRVKP-16151
+  taskRunSpecs:
+  - pipelineTaskName: fbc-fips-check-oci-ta
+    stepSpecs:
+    - name: get-unique-related-images
+      computeResources:
+        requests:
+          memory: 8Gi
+        limits:
+          memory: 8Gi
   params:
   - name: git-url
     value: '{{source_url}}'
