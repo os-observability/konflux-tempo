@@ -1,4 +1,4 @@
-# comment to trigger build
+#  comment to trigger build
 apiVersion: tekton.dev/v1
 kind: Pipeline
 metadata:
